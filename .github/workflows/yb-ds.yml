@@ -1,0 +1,12 @@
+name: YB-A603 workflow file that is not on main
+on: deployment_status
+jobs:
+  mark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Print where this file ran, and only the length of a made-up secret
+        env:
+          S: ${{ secrets.YB_DUMMY }}
+          STATE: ${{ github.event.deployment_status.state }}
+        run: echo "YB-A603-OWN-FILE-RAN repo=$GITHUB_REPOSITORY sha=$GITHUB_SHA ref=$GITHUB_REF event=$GITHUB_EVENT_NAME state=$STATE dummy-length=${#S}"
